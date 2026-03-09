@@ -1,22 +1,41 @@
 const canvas = document.getElementById("ballFrame");
 
+let elasticitySlider = document.getElementById("elasticitySlider");
+let frictionSlider = document.getElementById("frictionSlider");
+let gravitySlider = document.getElementById("gravitySlider");
+
+console.info(elasticitySlider);
+console.info(frictionSlider);
+console.info(gravitySlider);
+
+// Set default slider values
+
+const slider_defaults = {
+  elasticity: 70,
+  friction: 70,
+  gravity: 100
+}
+
+elasticitySlider.value = slider_defaults.elasticity;
+frictionSlider.value = slider_defaults.friction;
+gravitySlider.value = slider_defaults.gravity;
+
 let context = canvas.getContext("2d");
 
-console.log("Ball!");
-
-let gravity_acceliration = 0.15
+const default_gravity = 0.15;
 
 let ball = {
   x: 40,
   y: 100,
-  xVelocity: 2.5,
+  xVelocity: 5,
   yVelocity: -6,
   colour: "red",
   radius: 10,
   beingDragged: false,
+  gravity_acceliration: 0.15,
 
-  elasticity: 0.9,
-  friction: 0.9,
+  elasticity: 0.7,
+  friction: 0.7,
 
   move() {
 
@@ -47,16 +66,49 @@ let ball = {
     }
 
     if (!this.beingDragged)
-    this.yVelocity += gravity_acceliration;
+    this.yVelocity += this.gravity_acceliration;
+
+    // console.log(this.x, this.y);
+    // console.log(this.xVelocity, this.yVelocity);
   }
 }
 
+// When slider changes, run this function
+elasticitySlider.oninput = function() {
+  console.log("elasticity:", elasticitySlider.value);
+  ball.elasticity = elasticitySlider.value / 100;
+}
+
+frictionSlider.oninput = function() {
+  console.log("friction:", frictionSlider.value);
+  ball.friction = frictionSlider.value / 100;
+}
+
+gravitySlider.oninput = function() {
+  let new_gravity = default_gravity * gravitySlider.value / 100;
+  console.log(`Gravity: ${new_gravity}`);
+  ball.gravity_acceliration = new_gravity;
+}
+
+// Set defaults
+
+elasticitySlider.oninput();
+frictionSlider.oninput();
+gravitySlider.oninput();
+
+
 console.log(canvas.width, canvas.height);
 
+// https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+//
+// Mouse events reading
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event
 addEventListener("mousemove", handleMouse);
 addEventListener("mousedown", handleMouse);
 addEventListener("mouseup", handleMouse);
 
+// All possible events
+// https://tutorial.eyehunts.com/js/javascript-event-listeners-list/
 
 function animate() {
   requestAnimationFrame(animate);
@@ -84,12 +136,13 @@ function handleMouse(event) {
   let correct_x = Math.abs(event.clientX + offset - ball.x) < ball.radius;
   let correct_y = Math.abs(event.clientY + offset - ball.y) < ball.radius;
 
-  console.log(correct_x, correct_y, event.buttons);
+  // console.log(correct_x, correct_y, event.buttons);
   
-  // Event.buttons % 2 == 1 when the left mouse button is pressed
+  // MouseEvent.buttons % 2 == 1 when the left mouse button is pressed
   const left_button = event.buttons % 2 === 1;
+
   if (((correct_x && correct_y) || ball.beingDragged) && left_button) {
-    console.log("Dragged!");
+    // console.log("Dragged!");
 
     ball.x = event.clientX + offset;
     ball.y = event.clientY + offset;

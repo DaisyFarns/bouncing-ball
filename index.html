@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, inital-scale=1.0">
-  <title>Document</title>
+  <title>Bouncing Ball</title>
   <script src="app.js"></script>
 </head>
 
@@ -15,8 +15,32 @@
     height="400"
     style="border:3px solid black"
   >
-  <script src="ball.js"></script>
   </canvas>
+  <input
+    type="range"
+    min="0"
+    max="110"
+    value="70"
+    class="slider"
+    id="elasticitySlider"
+  >
+  <input
+    type="range"
+    min="0"
+    max="110"
+    value="70"
+    class="slider"
+    id="frictionSlider"
+  >
+  <input
+    type="range"
+    min="0"
+    max="200"
+    value="100"
+    class="slider"
+    id="gravitySlider"
+  >
+  <script src="ball.js"></script>
 </body>
 
 </html>
