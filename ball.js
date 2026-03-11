@@ -1,12 +1,19 @@
 const canvas = document.getElementById("ballFrame");
 
-let elasticitySlider = document.getElementById("elasticitySlider");
-let frictionSlider = document.getElementById("frictionSlider");
-let gravitySlider = document.getElementById("gravitySlider");
+let elasticityInput ={
+  slider: document.getElementById("elasticitySlider"),
+    text: document.getElementById("elasticityText")
+}
 
-console.info(elasticitySlider);
-console.info(frictionSlider);
-console.info(gravitySlider);
+let frictionInput ={
+  slider: document.getElementById("frictionSlider"),
+    text: document.getElementById("frictionText")
+}
+
+let gravityInput ={
+  slider: document.getElementById("gravitySlider"),
+    text: document.getElementById("gravityText")
+}
 
 // Set default slider values
 
@@ -16,9 +23,9 @@ const slider_defaults = {
   gravity: 100
 }
 
-elasticitySlider.value = slider_defaults.elasticity;
-frictionSlider.value = slider_defaults.friction;
-gravitySlider.value = slider_defaults.gravity;
+elasticityInput.slider.value = slider_defaults.elasticity;
+frictionInput.slider.value = slider_defaults.friction;
+gravityInput.slider.value = slider_defaults.gravity;
 
 let context = canvas.getContext("2d");
 
@@ -74,27 +81,34 @@ let ball = {
 }
 
 // When slider changes, run this function
-elasticitySlider.oninput = function() {
-  console.log("elasticity:", elasticitySlider.value);
-  ball.elasticity = elasticitySlider.value / 100;
+
+elasticityInput.slider.oninput = function() {
+  console.log("elasticity:", elasticityInput.slider.value);
+  ball.elasticity = elasticityInput.slider.value / 100;
+  elasticityInput.text.textContent = `Elasticity: ${ball.elasticity}`;
 }
 
-frictionSlider.oninput = function() {
-  console.log("friction:", frictionSlider.value);
-  ball.friction = frictionSlider.value / 100;
+frictionInput.slider.oninput = function() {
+  console.log("friction:", frictionInput.slider.value);
+  ball.friction = frictionInput.slider.value / 100;
+  frictionInput.text.textContent = `Friction: ${ball.friction}`;
+
 }
 
-gravitySlider.oninput = function() {
-  let new_gravity = default_gravity * gravitySlider.value / 100;
+gravityInput.slider.oninput = function() {
+  let new_gravity = default_gravity * gravityInput.slider.value / 100;
   console.log(`Gravity: ${new_gravity}`);
   ball.gravity_acceliration = new_gravity;
+  gravityInput.text.textContent = `Gravity ${
+    Math.round(100 * ball.gravity_acceliration / default_gravity)
+  }%`
 }
 
 // Set defaults
 
-elasticitySlider.oninput();
-frictionSlider.oninput();
-gravitySlider.oninput();
+elasticityInput.slider.oninput();
+frictionInput.slider.oninput();
+gravityInput.slider.oninput();
 
 
 console.log(canvas.width, canvas.height);
