@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, inital-scale=1.0">
   <title>Bouncing Ball</title>
   <script src="app.js"></script>
+  <link href="styles/style.css" rel="stylesheet">
 </head>
 
 <body>
@@ -17,7 +18,7 @@
   >
   </canvas>
   <div>
-    <div>
+    <div id="slider-box">
       <input
         type="range"
         min="0"
@@ -26,9 +27,11 @@
         class="slider"
         id="elasticitySlider"
       >
-      <div id="elasticityText"></div>
+      <div id="elasticityValueText" style="margin-bottom: 10px;"></div>
+      How much speed the ball keeps after bouncing off a border
     </div>
-    <div>
+
+    <div id="slider-box">
       <input
         type="range"
         min="0"
@@ -37,9 +40,10 @@
         class="slider"
         id="frictionSlider"
       >
-      <div id="frictionText"></div>
+      <div id="frictionValueText" style="margin-bottom: 10px;" ></div>
+      How much parrellel speed the ball keeps when it touches a border
     </div>
-    <div>
+    <div id="slider-box">
       <input
         type="range"
         min="0"
@@ -48,7 +52,8 @@
         class="slider"
         id="gravitySlider"
       >
-      <div id="gravityText"></div>
+      <div id="gravityValueText" style="margin-bottom: 10px;"></div>
+      How fast the ball accelerates towards the ground
     </div>
   </div>
   <script src="ball.js"></script>

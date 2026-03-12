@@ -2,17 +2,17 @@ const canvas = document.getElementById("ballFrame");
 
 let elasticityInput ={
   slider: document.getElementById("elasticitySlider"),
-    text: document.getElementById("elasticityText")
+    text: document.getElementById("elasticityValueText")
 }
 
 let frictionInput ={
   slider: document.getElementById("frictionSlider"),
-    text: document.getElementById("frictionText")
+    text: document.getElementById("frictionValueText")
 }
 
 let gravityInput ={
   slider: document.getElementById("gravitySlider"),
-    text: document.getElementById("gravityText")
+    text: document.getElementById("gravityValueText")
 }
 
 // Set default slider values
@@ -145,15 +145,15 @@ function handleMouse(event) {
   // console.log(event.clientX, event.clientY);
   // console.log(event.movementY, event.movementY);
 
+  // MouseEvent.buttons % 2 === 1 when the left mouse button is pressed
+  const left_button = event.buttons % 2 === 1;
+
   const offset = -ball.radius;
 
   let correct_x = Math.abs(event.clientX + offset - ball.x) < ball.radius;
   let correct_y = Math.abs(event.clientY + offset - ball.y) < ball.radius;
 
   // console.log(correct_x, correct_y, event.buttons);
-  
-  // MouseEvent.buttons % 2 == 1 when the left mouse button is pressed
-  const left_button = event.buttons % 2 === 1;
 
   if (((correct_x && correct_y) || ball.beingDragged) && left_button) {
     // console.log("Dragged!");
@@ -166,6 +166,8 @@ function handleMouse(event) {
 
   } else if (event.buttons % 2 === 0) {
     ball.beingDragged = false;
+  } else {
+    // The left mouse button is being pressed. Call this function again
   }
 }
 

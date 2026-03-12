@@ -1,0 +1,20 @@
+input {
+  padding: 5px;
+  margin: 2px;
+}
+
+body {
+  display: flex
+}
+
+canvas {
+  margin: 5px;
+}
+
+#slider-box {
+  border: 2px solid grey;
+  /* Without "solid", inspecting the eliment shows that the border settings */
+  /* not effect */
+  padding: 5px;
+  margin: 20px;
+}

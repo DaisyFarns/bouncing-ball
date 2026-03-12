@@ -71,7 +71,7 @@ function equailites() {
 
   // === Checks for equal types. No type convertion
   // === is recommended
-  // Not equaility is !== is also recommended
+  // Not equaility as !== is also recommended
 }
 
 function ifs() {
@@ -92,4 +92,16 @@ function ifs() {
   }
 }
 
-console.log("Hello from app.js");
+function recersive_check(x) {
+  if (x <= 0) {
+    console.log("Hiii! x is zero or negitive")
+  }
+
+  recersive_check(x - 1);
+
+  // This can cause an InternalError for too much recursion
+}
+
+recersive_check(10_000);
+
+// console.log("Hello from app.js");
