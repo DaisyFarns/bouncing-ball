@@ -86,13 +86,14 @@ elasticityInput.slider.oninput = function() {
   console.log("elasticity:", elasticityInput.slider.value);
   ball.elasticity = elasticityInput.slider.value / 100;
   elasticityInput.text.textContent = `Elasticity: ${ball.elasticity}`;
+  adjust_text(elasticityInput.text, ball.elasticity);
 }
 
 frictionInput.slider.oninput = function() {
   console.log("friction:", frictionInput.slider.value);
   ball.friction = frictionInput.slider.value / 100;
   frictionInput.text.textContent = `Friction: ${ball.friction}`;
-
+  adjust_text(frictionInput.text, ball.friction);
 }
 
 gravityInput.slider.oninput = function() {
@@ -102,6 +103,24 @@ gravityInput.slider.oninput = function() {
   gravityInput.text.textContent = `Gravity ${
     Math.round(100 * ball.gravity_acceliration / default_gravity)
   }%`
+}
+
+
+// Sets text colour to orange when value is 1, and dark red when more than
+// that
+function adjust_text(text, value) {
+  if (value < 1) {
+    text.style.color = "black";
+    console.log("black");
+  } else if (value === 1) {
+    console.log("orange");
+    text.style.color = "#C78100";
+  } else if (value > 1) {
+    text.style.color = "#C00000"
+    console.log("red");
+  } else {
+    console.warn("Incorrect value:", value);
+  }
 }
 
 // Set defaults
