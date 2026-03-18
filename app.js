@@ -102,6 +102,6 @@ function recersive_check(x) {
   // This can cause an InternalError for too much recursion
 }
 
-recersive_check(10_000);
+// recersive_check(10_000);
 
 // console.log("Hello from app.js");

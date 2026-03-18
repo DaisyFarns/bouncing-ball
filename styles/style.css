@@ -3,10 +3,6 @@ input {
   margin: 2px;
 }
 
-body {
-  display: flex
-}
-
 canvas {
   margin: 5px;
 }

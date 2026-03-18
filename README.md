@@ -1,15 +1,13 @@
 
-# JavaScript learning
+# Bouncing Ball
+
+Small website I made to learn HTML, CSS, and JavaScript. It contains a
+bouncing ball in a box, with sliders to adjust the ball's elasticity, friction,
+and the gravity, including values above 1.0, which accelerates the ball
+rapidly!
 
 ## Opening
 
 ```
 xdg-open index.html
 ```
-
-## Notes
-
-`console.log` prints to console.
-
-If you loop multiple `console.log`s, with nothing else, only one will be
-printed

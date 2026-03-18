@@ -1,5 +1,12 @@
 const canvas = document.getElementById("ballFrame");
 
+let canvas_pos = {
+  x: canvas.getBoundingClientRect().x,
+  y: canvas.getBoundingClientRect().y,
+}
+
+console.log(canvas_pos);
+
 let elasticityInput ={
   slider: document.getElementById("elasticitySlider"),
     text: document.getElementById("elasticityValueText")
@@ -169,16 +176,19 @@ function handleMouse(event) {
 
   const offset = -ball.radius;
 
-  let correct_x = Math.abs(event.clientX + offset - ball.x) < ball.radius;
-  let correct_y = Math.abs(event.clientY + offset - ball.y) < ball.radius;
+  let correct_x = Math.abs(event.clientX - ball.x - canvas_pos.x) < ball.radius;
+  let correct_y = Math.abs(event.clientY - ball.y - canvas_pos.y) < ball.radius;
 
-  // console.log(correct_x, correct_y, event.buttons);
+  // TODO: After adding title, offset is wrong. Offset should be based off of
+  // the canvas location on the page
+
+  console.log(correct_x, correct_y, event.buttons);
 
   if (((correct_x && correct_y) || ball.beingDragged) && left_button) {
-    // console.log("Dragged!");
+    console.log("Dragged!");
 
-    ball.x = event.clientX + offset;
-    ball.y = event.clientY + offset;
+    ball.x = event.clientX - canvas_pos.x;
+    ball.y = event.clientY - canvas_pos.y;
     ball.xVelocity = event.movementX;
     ball.yVelocity = event.movementY;
     ball.beingDragged = true;

@@ -10,53 +10,57 @@
 </head>
 
 <body>
-  <canvas
-    id="ballFrame"
-    width="300"
-    height="400"
-    style="border:3px solid black"
-  >
-  </canvas>
-  <div>
-    <div id="slider-box">
-      <input
-        type="range"
-        min="0"
-        max="110"
-        value="70"
-        class="slider"
-        id="elasticitySlider"
-      >
-      <div id="elasticityValueText" style="margin-bottom: 10px;"></div>
-      How much speed the ball keeps after bouncing off a border
-    </div>
+  <h1>Bouncing Ball</h1>
+  Click and drag the ball to throw it! You can adjust the elastity, frequency, and gravity, with the sliders to the right
+  <div style="display: flex; margin-top: 10px;">
+    <canvas
+      id="ballFrame"
+      width="300"
+      height="400"
+      style="border:3px solid black"
+    >
+    </canvas>
+    <div>
+      <div id="slider-box">
+        <input
+          type="range"
+          min="0"
+          max="110"
+          value="70"
+          class="slider"
+          id="elasticitySlider"
+        >
+        <div id="elasticityValueText" style="margin-bottom: 10px;"></div>
+        How much speed the ball keeps after bouncing off a border
+      </div>
 
-    <div id="slider-box">
-      <input
-        type="range"
-        min="0"
-        max="110"
-        value="70"
-        class="slider"
-        id="frictionSlider"
-      >
-      <div id="frictionValueText" style="margin-bottom: 10px;" ></div>
-      How much parrellel speed the ball keeps when it touches a border
+      <div id="slider-box">
+        <input
+          type="range"
+          min="0"
+          max="110"
+          value="70"
+          class="slider"
+          id="frictionSlider"
+        >
+        <div id="frictionValueText" style="margin-bottom: 10px;" ></div>
+        How much parrellel speed the ball keeps when it touches a border
+      </div>
+      <div id="slider-box">
+        <input
+          type="range"
+          min="0"
+          max="200"
+          value="100"
+          class="slider"
+          id="gravitySlider"
+        >
+        <div id="gravityValueText" style="margin-bottom: 10px;"></div>
+        How fast the ball accelerates towards the ground
+      </div>
     </div>
-    <div id="slider-box">
-      <input
-        type="range"
-        min="0"
-        max="200"
-        value="100"
-        class="slider"
-        id="gravitySlider"
-      >
-      <div id="gravityValueText" style="margin-bottom: 10px;"></div>
-      How fast the ball accelerates towards the ground
-    </div>
+    <script src="ball.js"></script>
   </div>
-  <script src="ball.js"></script>
 </body>
 
 </html>
