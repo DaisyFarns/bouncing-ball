@@ -38,6 +38,14 @@ let context = canvas.getContext("2d");
 
 const default_gravity = 0.15;
 
+let mouse_info = {
+  x: 0,
+  y: 0,
+  left_button_down: false,
+  movementX: 0,
+  movementY: 0,
+}
+
 let ball = {
   x: 40,
   y: 100,
@@ -84,6 +92,8 @@ let ball = {
 
     // console.log(this.x, this.y);
     // console.log(this.xVelocity, this.yVelocity);
+
+    handleMouseMovements();
   }
 }
 
@@ -156,8 +166,8 @@ function animate() {
   context.clearRect(0, 0, canvas.width, canvas.height);
 
   context.beginPath();
-  context.strokeStyle = "red";
-  context.fillStyle = "red";
+  context.strokeStyle = ball.colour;
+  context.fillStyle = ball.colour;
   context.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2, false);
   // context.stroke();
   context.fill();
@@ -167,37 +177,45 @@ function animate() {
   ball.move();
 }
 
+
 function handleMouse(event) {
   // console.log(event.clientX, event.clientY);
   // console.log(event.movementY, event.movementY);
 
   // MouseEvent.buttons % 2 === 1 when the left mouse button is pressed
-  const left_button = event.buttons % 2 === 1;
+  mouse_info.left_button_down = left_button = event.buttons % 2 === 1;
+  mouse_info.x = event.x;
+  mouse_info.y = event.y;
+  mouse_info.movementX = event.movementX;
+  mouse_info.movementY = event.movementY;
+}
 
-  const offset = -ball.radius;
+function handleMouseMovements() {
+ 
+  let correct_x = Math.abs(mouse_info.x - ball.x - canvas_pos.x) < ball.radius;
+  let correct_y = Math.abs(mouse_info.y - ball.y - canvas_pos.y) < ball.radius;
 
-  let correct_x = Math.abs(event.clientX - ball.x - canvas_pos.x) < ball.radius;
-  let correct_y = Math.abs(event.clientY - ball.y - canvas_pos.y) < ball.radius;
+  // console.log(correct_x, correct_y, event.buttons);
 
-  // TODO: After adding title, offset is wrong. Offset should be based off of
-  // the canvas location on the page
-
-  console.log(correct_x, correct_y, event.buttons);
-
-  if (((correct_x && correct_y) || ball.beingDragged) && left_button) {
+  if (
+      ((correct_x && correct_y) || ball.beingDragged)
+      &&
+      mouse_info.left_button_down
+  ) {
     console.log("Dragged!");
 
-    ball.x = event.clientX - canvas_pos.x;
-    ball.y = event.clientY - canvas_pos.y;
-    ball.xVelocity = event.movementX;
-    ball.yVelocity = event.movementY;
+    ball.x = mouse_info.x - canvas_pos.x;
+    ball.y = mouse_info.y - canvas_pos.y;
+    ball.xVelocity = mouse_info.movementX;
+    ball.yVelocity = mouse_info.movementY;
     ball.beingDragged = true;
 
-  } else if (event.buttons % 2 === 0) {
+  } else if (!mouse_info.left_button_down) {
     ball.beingDragged = false;
   } else {
-    // The left mouse button is being pressed. Call this function again
+
   }
+  
 }
 
 animate();

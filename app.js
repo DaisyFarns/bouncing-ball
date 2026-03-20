@@ -102,6 +102,15 @@ function recersive_check(x) {
   // This can cause an InternalError for too much recursion
 }
 
-// recersive_check(10_000);
+function test_timeouts() {
+  // The argument to the setTimeout function is a function, which takes zero
+  // arguments as shown by ()
+  setTimeout(() => {
+    console.log("Printed after 3 seconds")
+  }, 3000);
+  console.log("Set up function, but thread still running");
+}
+
+// test_timeouts();
 
 // console.log("Hello from app.js");
